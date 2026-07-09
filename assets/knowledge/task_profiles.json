@@ -1,0 +1,47 @@
+{
+  "profiles": {
+    "leader_69_daily": {
+      "description": "69级队长稳定日常链路，优先320副本、队伍链路、师门、秘境18关与活跃。",
+      "tasks": [
+        {"name": "创建队伍", "entry": "chuangjianduiwu", "reason": "队长链路前置组队"},
+        {"name": "副本320(69)", "entry": "fuben69", "reason": "69级核心副本收益"},
+        {"name": "队长踢人", "entry": "5R_duizhang_TR", "reason": "副本后释放队伍"},
+        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励"},
+        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励"},
+        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败"},
+        {"name": "师门任务", "entry": "shimen_renwu", "reason": "日常稳定收益"},
+        {"name": "秘境降妖", "entry": "mijing_renwu", "reason": "69级建议低关卡退出"},
+        {"name": "宝图任务", "entry": "baotu_renwu", "reason": "日常现金/物品收益"},
+        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾"}
+      ]
+    },
+    "leader_115_daily": {
+      "description": "89/115级队长稳定日常链路，优先520副本、师门、秘境24/25关、宝图与活跃。",
+      "tasks": [
+        {"name": "创建队伍", "entry": "chuangjianduiwu", "reason": "队长链路前置组队"},
+        {"name": "副本520(89/115)", "entry": "fuben115", "reason": "89/115级核心副本收益"},
+        {"name": "队长踢人", "entry": "5R_duizhang_TR", "reason": "副本后释放队伍"},
+        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励"},
+        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励"},
+        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败"},
+        {"name": "师门任务", "entry": "shimen_renwu", "reason": "日常稳定收益"},
+        {"name": "秘境降妖", "entry": "mijing_renwu", "reason": "89/115建议24或25关退出"},
+        {"name": "宝图任务", "entry": "baotu_renwu", "reason": "日常现金/物品收益"},
+        {"name": "挖宝图", "entry": "wabaotu_qingli", "reason": "宝图链路后续"},
+        {"name": "运镖普通", "entry": "yunbiao_renwu2", "reason": "补充现金/储备收益"},
+        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾"}
+      ]
+    },
+    "member_daily": {
+      "description": "队员挂机与个人低风险日常链路。",
+      "tasks": [
+        {"name": "队员挂机", "entry": "5R_duiyuan", "reason": "自动接受队长邀请与副本进入"},
+        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励"},
+        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励"},
+        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败"},
+        {"name": "师门任务", "entry": "shimen_renwu", "reason": "个人日常收益"},
+        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_template_activity_guard": {
+    "recognition": "OCR",
+    "expected": ["活动"],
+    "roi": [0, 0, 1280, 720],
+    "next": []
+  }
+}

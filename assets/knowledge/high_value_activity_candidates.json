@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "id": "ershiba_xingsu",
+      "name": "二十八星宿",
+      "xyq_skill_domain": "mhxy-activity + mhxy-battle + mhxy-common-info",
+      "automation_phase": "planned",
+      "entry_strategy": "整点活动窗口内由队长根据场景/NPC提示寻找星宿，先做半自动导航与战斗守护。",
+      "guards": ["队伍人数>=3", "角色等级>=40", "整点后存在1小时", "战斗自动状态检查"],
+      "acceptance": ["能在活动窗口提示可执行", "未完成前不暴露正式interface入口", "失败后能回主界面"]
+    },
+    {
+      "id": "jiangyao_fumo",
+      "name": "降妖伏魔",
+      "xyq_skill_domain": "mhxy-activity + mhxy-battle",
+      "automation_phase": "planned",
+      "entry_strategy": "周六活动窗口内完成领铃、寻怪、战斗、交铃的分阶段pipeline。",
+      "guards": ["周六15:00-17:00", "队伍人数>=3", "已领取镇妖拘魂铃", "战斗结束检测"],
+      "acceptance": ["调度器能在周六窗口推荐", "候选元数据完整", "正式pipeline完成前不加入interface"]
+    },
+    {
+      "id": "bangpai_qiangdao",
+      "name": "帮派强盗",
+      "xyq_skill_domain": "mhxy-activity + mhxy-system",
+      "automation_phase": "planned",
+      "entry_strategy": "帮派频道/场景触发后进入帮派定位强盗，先做事件响应式半自动。",
+      "guards": ["等级>=20", "已加入帮派", "帮派场景识别", "战斗结束检测"],
+      "acceptance": ["候选元数据完整", "不影响现有帮派签到", "未触发时不空跑"]
+    },
+    {
+      "id": "shimen_shouwei",
+      "name": "师门守卫",
+      "xyq_skill_domain": "mhxy-activity + mhxy-task + mhxy-battle",
+      "automation_phase": "planned",
+      "entry_strategy": "门派频道/系统消息触发后进入本门派巡查守卫目标。",
+      "guards": ["等级>=20", "本门派场景识别", "非本门派玩家不作为队长", "战斗失败恢复"],
+      "acceptance": ["候选元数据完整", "正式pipeline完成前不加入interface", "能复用战斗守护设计"]
+    }
+  ]
+}

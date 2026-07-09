@@ -1,0 +1,39 @@
+{
+  "activities": [
+    {
+      "id": "jiangyao_fumo",
+      "name": "降妖伏魔",
+      "status": "planned",
+      "planned_entry": "planned:jiangyao_fumo",
+      "min_level": 40,
+      "role": "leader",
+      "schedule": {"weekday": "saturday"},
+      "start": "15:00",
+      "end": "17:00",
+      "reason": "每周六15:00-17:00，至少3人组队，适合下一阶段自动化扩展"
+    },
+    {
+      "id": "menpai_chuangguan",
+      "name": "门派闯关",
+      "status": "implemented",
+      "planned_entry": "menpaichuangguan",
+      "min_level": 40,
+      "role": "leader",
+      "schedule": {"weekday": "sunday", "month_weekday_ordinal": 1},
+      "start": "15:00",
+      "end": "17:00",
+      "reason": "每月第一个周日15:00-17:00，项目已提供入口"
+    },
+    {
+      "id": "keju_xiangshi",
+      "name": "科举乡试",
+      "status": "implemented",
+      "planned_entry": "kejuxiangshi",
+      "min_level": 10,
+      "schedule": {"weekday": "sunday", "month_weekday_ordinal": 2},
+      "start": "12:00",
+      "end": "14:30",
+      "reason": "每月第二个周日乡试/会试窗口，项目已提供入口"
+    }
+  ]
+}
