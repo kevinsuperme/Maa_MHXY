@@ -1,9 +1,14 @@
-from maa.agent.agent_server import AgentServer
-from maa.custom_action import CustomAction
-from maa.context import Context
-import json
+try:
+    from custom.common.maa_compat import AgentServer, CustomAction, Context
+    from custom.common.runtime import parse_action_param
+except ImportError:
+    from agent.custom.common.maa_compat import AgentServer, CustomAction, Context
+    from agent.custom.common.runtime import parse_action_param
 
-from utils import logger
+try:
+    from utils import logger
+except Exception:
+    from agent.utils import logger
 
 @AgentServer.custom_action("returnOCR")
 class ReturnOCR(CustomAction):
@@ -28,7 +33,7 @@ class ReturnOCR(CustomAction):
     ) -> CustomAction.RunResult:
         # logger.info("进入returnOCR")
         # 解析自定义参数，并判断是否为空
-        argv_dict: dict = json.loads(argv.custom_action_param)
+        argv_dict: dict = parse_action_param(argv.custom_action_param)
         if not argv_dict:
             return CustomAction.RunResult(success=True)
         # 获取自定义参数

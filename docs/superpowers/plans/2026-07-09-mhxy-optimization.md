@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Current workspace `E:\Maa_MHXY` is not a git repository; do not create commits.
+- Current workspace `E:\Maa_MHXY` is now a git repository connected to `https://github.com/kevinsuperme/Maa_MHXY.git`; user has requested continued commits and pushes.
 - Do not break existing `assets/interface.json` task entries or presets.
 - New tests must run with stdlib `unittest`; do not add pytest dependency.
 - Runtime helpers must degrade gracefully when optional env vars or external APIs are unavailable.

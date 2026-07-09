@@ -1,13 +1,12 @@
-import os
-import json
-from datetime import datetime
+try:
+    from custom.common.maa_compat import AgentServer, CustomAction, Context
+except ImportError:
+    from agent.custom.common.maa_compat import AgentServer, CustomAction, Context
 
-from PIL import Image
-from maa.agent.agent_server import AgentServer
-from maa.custom_action import CustomAction
-from maa.context import Context
-
-from utils import logger
+try:
+    from utils import logger
+except Exception:
+    from agent.utils import logger
 
 @AgentServer.custom_action("sanjie")
 class sanjie(CustomAction):
@@ -38,4 +37,3 @@ class sanjie(CustomAction):
         #     return CustomAction.RunResult(success=True)
         # else:
         #     return CustomAction.RunResult(success=False)
-

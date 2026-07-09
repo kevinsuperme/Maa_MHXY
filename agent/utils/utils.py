@@ -1,5 +1,3 @@
-from maa.custom_action import CustomAction
-
 from typing import Dict, Any
 import os
 import json

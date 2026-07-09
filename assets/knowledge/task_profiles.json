@@ -1,46 +1,46 @@
 {
   "profiles": {
     "leader_69_daily": {
-      "description": "69级队长稳定日常链路，优先320副本、队伍链路、师门、秘境18关与活跃。",
+      "description": "69级队长稳定日常链路，优先低风险签到/整理，再按可用时长接入320副本、师门、秘境、宝图与活跃。",
       "tasks": [
-        {"name": "创建队伍", "entry": "chuangjianduiwu", "reason": "队长链路前置组队"},
-        {"name": "副本320(69)", "entry": "fuben69", "reason": "69级核心副本收益"},
-        {"name": "队长踢人", "entry": "5R_duizhang_TR", "reason": "副本后释放队伍"},
-        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励"},
-        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励"},
-        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败"},
-        {"name": "师门任务", "entry": "shimen_renwu", "reason": "日常稳定收益"},
-        {"name": "秘境降妖", "entry": "mijing_renwu", "reason": "69级建议低关卡退出"},
-        {"name": "宝图任务", "entry": "baotu_renwu", "reason": "日常现金/物品收益"},
-        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾"}
+        {"name": "创建队伍", "entry": "chuangjianduiwu", "reason": "队长链路前置组队", "estimated_minutes": 5, "priority": 80, "goal_tags": ["stable", "activity"]},
+        {"name": "副本320(69)", "entry": "fuben69", "reason": "69级核心副本收益", "estimated_minutes": 45, "priority": 72, "goal_tags": ["profit", "activity"]},
+        {"name": "队长踢人", "entry": "5R_duizhang_TR", "reason": "副本后释放队伍", "estimated_minutes": 3, "priority": 60, "goal_tags": ["stable"]},
+        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励", "estimated_minutes": 3, "priority": 100, "goal_tags": ["stable"]},
+        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励", "estimated_minutes": 3, "priority": 95, "goal_tags": ["stable"]},
+        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败", "estimated_minutes": 5, "priority": 90, "goal_tags": ["stable"]},
+        {"name": "师门任务", "entry": "shimen_renwu", "reason": "日常稳定收益", "estimated_minutes": 15, "priority": 82, "goal_tags": ["stable", "profit"]},
+        {"name": "秘境降妖", "entry": "mijing_renwu", "reason": "69级建议低关卡退出", "estimated_minutes": 25, "priority": 70, "goal_tags": ["activity", "profit"]},
+        {"name": "宝图任务", "entry": "baotu_renwu", "reason": "日常现金/物品收益", "estimated_minutes": 20, "priority": 92, "goal_tags": ["profit"]},
+        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾", "estimated_minutes": 3, "priority": 85, "goal_tags": ["stable"]}
       ]
     },
     "leader_115_daily": {
-      "description": "89/115级队长稳定日常链路，优先520副本、师门、秘境24/25关、宝图与活跃。",
+      "description": "89/115级队长稳定日常链路，优先低风险维护，再按目标接入520副本、师门、秘境24/25关、宝图、挖宝和运镖。",
       "tasks": [
-        {"name": "创建队伍", "entry": "chuangjianduiwu", "reason": "队长链路前置组队"},
-        {"name": "副本520(89/115)", "entry": "fuben115", "reason": "89/115级核心副本收益"},
-        {"name": "队长踢人", "entry": "5R_duizhang_TR", "reason": "副本后释放队伍"},
-        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励"},
-        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励"},
-        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败"},
-        {"name": "师门任务", "entry": "shimen_renwu", "reason": "日常稳定收益"},
-        {"name": "秘境降妖", "entry": "mijing_renwu", "reason": "89/115建议24或25关退出"},
-        {"name": "宝图任务", "entry": "baotu_renwu", "reason": "日常现金/物品收益"},
-        {"name": "挖宝图", "entry": "wabaotu_qingli", "reason": "宝图链路后续"},
-        {"name": "运镖普通", "entry": "yunbiao_renwu2", "reason": "补充现金/储备收益"},
-        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾"}
+        {"name": "创建队伍", "entry": "chuangjianduiwu", "reason": "队长链路前置组队", "estimated_minutes": 5, "priority": 80, "goal_tags": ["stable", "activity"]},
+        {"name": "副本520(89/115)", "entry": "fuben115", "reason": "89/115级核心副本收益", "estimated_minutes": 55, "priority": 76, "goal_tags": ["profit", "activity"]},
+        {"name": "队长踢人", "entry": "5R_duizhang_TR", "reason": "副本后释放队伍", "estimated_minutes": 3, "priority": 60, "goal_tags": ["stable"]},
+        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励", "estimated_minutes": 3, "priority": 100, "goal_tags": ["stable"]},
+        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励", "estimated_minutes": 3, "priority": 95, "goal_tags": ["stable"]},
+        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败", "estimated_minutes": 5, "priority": 90, "goal_tags": ["stable"]},
+        {"name": "师门任务", "entry": "shimen_renwu", "reason": "日常稳定收益", "estimated_minutes": 15, "priority": 82, "goal_tags": ["stable", "profit"]},
+        {"name": "秘境降妖", "entry": "mijing_renwu", "reason": "89/115建议24或25关退出", "estimated_minutes": 35, "priority": 70, "goal_tags": ["activity", "profit"]},
+        {"name": "宝图任务", "entry": "baotu_renwu", "reason": "日常现金/物品收益", "estimated_minutes": 20, "priority": 100, "goal_tags": ["profit"]},
+        {"name": "挖宝图", "entry": "wabaotu_qingli", "reason": "宝图链路后续", "estimated_minutes": 20, "priority": 98, "goal_tags": ["profit"]},
+        {"name": "运镖普通", "entry": "yunbiao_renwu2", "reason": "补充现金/储备收益", "estimated_minutes": 20, "priority": 96, "goal_tags": ["profit"]},
+        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾", "estimated_minutes": 3, "priority": 85, "goal_tags": ["stable"]}
       ]
     },
     "member_daily": {
       "description": "队员挂机与个人低风险日常链路。",
       "tasks": [
-        {"name": "队员挂机", "entry": "5R_duiyuan", "reason": "自动接受队长邀请与副本进入"},
-        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励"},
-        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励"},
-        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败"},
-        {"name": "师门任务", "entry": "shimen_renwu", "reason": "个人日常收益"},
-        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾"}
+        {"name": "队员挂机", "entry": "5R_duiyuan", "reason": "自动接受队长邀请与副本进入", "estimated_minutes": 60, "priority": 75, "goal_tags": ["activity"]},
+        {"name": "福利签到", "entry": "fuli_qiandao", "reason": "低风险每日奖励", "estimated_minutes": 3, "priority": 100, "goal_tags": ["stable"]},
+        {"name": "帮派签到", "entry": "bangpai_qiandao", "reason": "低风险每日奖励", "estimated_minutes": 3, "priority": 95, "goal_tags": ["stable"]},
+        {"name": "整理背包", "entry": "zhengli_baibao", "reason": "避免物品栏满导致后续任务失败", "estimated_minutes": 5, "priority": 90, "goal_tags": ["stable"]},
+        {"name": "师门任务", "entry": "shimen_renwu", "reason": "个人日常收益", "estimated_minutes": 15, "priority": 82, "goal_tags": ["stable", "profit"]},
+        {"name": "活跃领取", "entry": "huoyue_lingqu", "reason": "日常链路收尾", "estimated_minutes": 3, "priority": 85, "goal_tags": ["stable"]}
       ]
     }
   }

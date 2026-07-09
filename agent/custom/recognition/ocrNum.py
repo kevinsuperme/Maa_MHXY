@@ -1,24 +1,7 @@
 try:
-    from maa.agent.agent_server import AgentServer
-    from maa.custom_recognition import CustomRecognition
-    from maa.context import Context
-except ModuleNotFoundError:
-    class _DummyAgentServer:
-        @staticmethod
-        def custom_recognition(_name):
-            def decorator(cls):
-                return cls
-            return decorator
-    class _DummyCustomRecognition:
-        class AnalyzeArg:
-            pass
-        class AnalyzeResult:
-            def __init__(self, box=(0, 0, 0, 0), detail=""):
-                self.box = box
-                self.detail = detail
-    AgentServer = _DummyAgentServer
-    CustomRecognition = _DummyCustomRecognition
-    Context = object
+    from custom.common.maa_compat import AgentServer, CustomRecognition, Context
+except ImportError:
+    from agent.custom.common.maa_compat import AgentServer, CustomRecognition, Context
 
 try:
     from utils import logger

@@ -1,15 +1,29 @@
+try:
+    from custom.common.maa_compat import AgentServer, CustomRecognition, Context
+    from custom.common.ocr import join_ocr_text
+    from custom.common.answering import clean_question_label
+except ImportError:
+    from agent.custom.common.maa_compat import AgentServer, CustomRecognition, Context
+    from agent.custom.common.ocr import join_ocr_text
+    from agent.custom.common.answering import clean_question_label
 
-from PIL import Image
-from maa.agent.agent_server import AgentServer
-from maa.custom_recognition  import CustomRecognition
-from maa.context import Context
-from typing import Dict, List, Tuple
-from utils import logger
-from utils import SendJinSan
+try:
+    from utils import logger
+    from utils import SendJinSan
+except Exception:
+    from agent.utils import logger, SendJinSan
 import time
-import re
 
 from .searchAnswer import SearchQuestions
+
+
+def report_question_gap(row_data: list) -> bool:
+    """Best-effort online gap reporting; never block answer automation."""
+    try:
+        return bool(SendJinSan.send(row_data))
+    except Exception as exc:
+        logger.error(f"登记在线文档异常，已跳过: {exc}")
+        return False
 
 @AgentServer.custom_recognition("reco2")
 class reco2_sjqy(CustomRecognition):
@@ -32,39 +46,6 @@ class sjqy_tiku_V2(CustomRecognition):
          argv: CustomRecognition.AnalyzeArg,
      ) -> CustomRecognition.AnalyzeResult:
         logger.info("进入三界奇缘答题agent_V2")
-
-            # 根据位置排序OCR结果
-        def sort_ocr_results_by_position(ocr_results):
-            # 定义行高阈值，如果两个框的y坐标差距小于这个值，认为它们在同一行
-            row_height_threshold = 20
-            
-            # 按y坐标分组（将接近的y坐标视为同一行）
-            rows = {}
-            for result in ocr_results:
-                y = result.box[1]  # y坐标
-                assigned = False
-                
-                # 检查是否可以分配到现有行
-                for row_y in rows.keys():
-                    if abs(y - row_y) < row_height_threshold:
-                        rows[row_y].append(result)
-                        assigned = True
-                        break
-                
-                # 如果不能分配到现有行，创建新行
-                if not assigned:
-                    rows[y] = [result]
-            
-            # 对每一行内的元素按x坐标排序
-            for row_y in rows:
-                rows[row_y].sort(key=lambda r: r.box[0])
-            
-            # 按y坐标对行进行排序，并将所有结果合并到一个列表中
-            sorted_results = []
-            for row_y in sorted(rows.keys()):
-                sorted_results.extend(rows[row_y])
-            
-            return sorted_results
 
         i = 0
         # 未找到答案次数
@@ -92,18 +73,7 @@ class sjqy_tiku_V2(CustomRecognition):
                 # logger.info("没有识别到题目")
                 logger.info(f"未在题库中搜索到答案次数:{NotAnswerCount}，请反馈开发者填充题库。")
                 return CustomRecognition.AnalyzeResult(box=(0,0,0,0),detail="答题结束")
-            all_results= reco_detail.all_results
-            #按照box进行排序
-            sorted_results= sort_ocr_results_by_position(all_results)
-            #整合题目
-            ext=''
-            for item in sorted_results:
-                if item.text!='':
-                    ext+=item.text
-            pattern = r'第\d+题：|[（(]\d+/\d+[）)]'
-            def clean_string(s):
-                return re.sub(pattern, '', s).strip()
-            text = clean_string(ext)
+            text = clean_question_label(join_ocr_text(reco_detail.all_results))
             # 获取答案list[]
             results_value, confidence ,match_type = SearchQuestions(text)
             # 如果可信度为零，点击第一个答案
@@ -157,39 +127,6 @@ class sjqy_tiku_V3(CustomRecognition):
      ) -> CustomRecognition.AnalyzeResult:
         # logger.info("进入三界奇缘答题agent_V3")
 
-            # 根据位置排序OCR结果
-        def sort_ocr_results_by_position(ocr_results):
-            # 定义行高阈值，如果两个框的y坐标差距小于这个值，认为它们在同一行
-            row_height_threshold = 20
-            
-            # 按y坐标分组（将接近的y坐标视为同一行）
-            rows = {}
-            for result in ocr_results:
-                y = result.box[1]  # y坐标
-                assigned = False
-                
-                # 检查是否可以分配到现有行
-                for row_y in rows.keys():
-                    if abs(y - row_y) < row_height_threshold:
-                        rows[row_y].append(result)
-                        assigned = True
-                        break
-                
-                # 如果不能分配到现有行，创建新行
-                if not assigned:
-                    rows[y] = [result]
-            
-            # 对每一行内的元素按x坐标排序
-            for row_y in rows:
-                rows[row_y].sort(key=lambda r: r.box[0])
-            
-            # 按y坐标对行进行排序，并将所有结果合并到一个列表中
-            sorted_results = []
-            for row_y in sorted(rows.keys()):
-                sorted_results.extend(rows[row_y])
-            
-            return sorted_results
-
         # 未找到答案次数
         NotAnswerCount = 0
         # 当第一次进入答题时，需要暂停一秒后在开始截图。
@@ -225,17 +162,7 @@ class sjqy_tiku_V3(CustomRecognition):
             # logger.info(f"未在题库中搜索到答案次数:{NotAnswerCount}，请反馈开发者填充题库。")
             return CustomRecognition.AnalyzeResult(box=(0,0,0,0),detail="答题结束")
         filtered_results= reco_detail.filtered_results
-        #按照box进行排序
-        sorted_results= sort_ocr_results_by_position(filtered_results)
-        #整合题目
-        ext=''
-        for item in sorted_results:
-            if item.text!='':
-                ext+=item.text
-        pattern = r'第\d+题：|[（(]\d+/\d+[）)]'
-        def clean_string(s):
-            return re.sub(pattern, '', s).strip()
-        text = clean_string(ext)
+        text = clean_question_label(join_ocr_text(filtered_results))
         # 获取答案list[]
         results_value, confidence ,match_type = SearchQuestions(text)
         # 获取时间并格式化
@@ -248,10 +175,10 @@ class sjqy_tiku_V3(CustomRecognition):
             # 发送到金山文档1.识别到的问题，2.匹配度，3.题库答案，4.时间
             data_to_send = [text,confidence,results_value,formatted]
             # logger.info(f"发送到金山文档的数据为:{data_to_send}")   
-            if SendJinSan.send(data_to_send):
+            if report_question_gap(data_to_send):
                 logger.info(f"[color:red]未与题库匹配。[/color]识别题目：{text}，匹配度：{confidence}，已经登记在线文档")
             else:
-                logger.error(f"登记在线文档失败:{text}")
+                logger.error(f"登记在线文档失败或未配置:{text}")
             time.sleep(2)
             context.tasker.controller.post_click(500, 344).wait()
             time.sleep(3)
@@ -261,10 +188,10 @@ class sjqy_tiku_V3(CustomRecognition):
             # 发送到金山文档
             data_to_send = [text,confidence,results_value,formatted]
             # logger.info(f"发送到金山文档的数据为:{data_to_send}")   
-            if SendJinSan.send(data_to_send):
+            if report_question_gap(data_to_send):
                 logger.info(f"本问题与题库非100%匹配:{text},已经登记在线文档")
             else:
-                logger.error(f"登记在线文档失败:{text}")
+                logger.error(f"登记在线文档失败或未配置:{text}")
         # 识别答案位置
         # new_context = context.clone()
         # image2 = context.tasker.controller.post_screencap().wait().get()

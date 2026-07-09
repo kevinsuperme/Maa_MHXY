@@ -1,0 +1,63 @@
+{
+  "routes": [
+    {
+      "id": "jiangyao_fumo",
+      "name": "降妖伏魔",
+      "entry_npc": {"name": "鬼谷道士", "scene": "长寿郊外", "coord": [182, 14]},
+      "phases": [
+        {"name": "领取镇妖拘魂铃", "time": "08:00-16:30", "npc": "鬼谷道士"},
+        {"name": "妖魔现身", "time": "15:00-17:00", "action": "寻怪/战斗/答题"},
+        {"name": "交还拘魂铃", "time": "16:30-24:00", "npc": "鬼谷道士"}
+      ]
+    },
+    {
+      "id": "huanjing_xunbao",
+      "name": "幻境寻宝",
+      "entry_npc": {"name": "游方车夫", "scene": "长安城", "coord": [172, 93]},
+      "phases": [
+        {"name": "报名", "time": "00:00-19:30"},
+        {"name": "入场", "time": "19:30-20:00"},
+        {"name": "正式活动", "time": "20:00-21:00"}
+      ]
+    },
+    {
+      "id": "chang_an_baoweizhan",
+      "name": "长安保卫战",
+      "entry_npc": {"name": "骠骑大将军", "scene": "长安城", "coord": [115, 219]},
+      "secondary_npc": {"name": "除魔道人", "scene": "大唐境外", "coord": [136, 92]},
+      "phases": [
+        {"name": "守卫长安", "time": "14:00-16:00"},
+        {"name": "军备阶段", "time": "15:30-17:00"},
+        {"name": "反攻阶段", "time": "16:00-17:00"}
+      ]
+    },
+    {
+      "id": "ershiba_xingsu",
+      "name": "二十八星宿",
+      "entry_npc": {"name": "星宿随机刷新", "scene": "各地", "coord": []},
+      "phases": [{"name": "整点刷新", "time": "每个整点后1小时"}]
+    },
+    {
+      "id": "bangpai_qiangdao",
+      "name": "帮派强盗",
+      "entry_npc": {"name": "帮派主管", "scene": "长安城", "coord": [384, 270]},
+      "phases": [{"name": "随机触发", "time": "12:00-22:00"}]
+    },
+    {
+      "id": "shimen_shouwei",
+      "name": "师门守卫",
+      "entry_npc": {"name": "门派传送人", "scene": "本门派", "coord": []},
+      "phases": [{"name": "随机触发", "time": "12:00-22:00"}]
+    },
+    {
+      "id": "caihong_zhengbasai",
+      "name": "彩虹争霸赛",
+      "entry_npc": {"name": "彩虹仙子", "scene": "活动场景", "coord": []},
+      "phases": [
+        {"name": "入场准备", "time": "14:30-15:00"},
+        {"name": "正式比赛", "time": "15:00-17:00"},
+        {"name": "宝箱", "time": "17:05"}
+      ]
+    }
+  ]
+}
